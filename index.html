@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Nada! ❤️</title>
+    <style>
+        :root { --primary-color: #ff4d6d; --bg-color: #fff0f3; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            margin: 0; overflow: hidden; text-align: center;
+        }
+
+        /* زر الرجوع أعلى اليسار */
+        .top-back-btn {
+            position: fixed; top: 20px; left: 20px;
+            padding: 10px 20px; background: var(--primary-color);
+            color: white; border: none; border-radius: 20px;
+            cursor: pointer; z-index: 500; font-weight: bold;
+            display: none; box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        #fireworks-container {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 200; pointer-events: none;
+        }
+
+        #main-screen, #message-screen, #photo-screen {
+            display: flex; flex-direction: column; align-items: center; 
+            justify-content: center; min-height: 100vh; width: 100%;
+        }
+
+        #message-screen, #photo-screen { display: none; position: fixed; top: 0; left: 0; background: white; z-index: 100; }
+        #photo-screen { background: #000; }
+
+        .btn-container { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; z-index: 10; }
+        
+        .pulse-btn {
+            padding: 15px 25px; border: none; border-radius: 50px;
+            background: var(--primary-color); color: white; cursor: pointer;
+            animation: pulse 1.5s infinite; font-weight: bold;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 77, 109, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 15px rgba(255, 77, 109, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 77, 109, 0); }
+        }
+
+        #text-box {
+            font-size: 19px; line-height: 1.6; max-width: 800px;
+            white-space: pre-wrap; text-align: right; padding: 25px;
+            background: rgba(255, 255, 255, 0.9); border-radius: 20px;
+            max-height: 60vh; overflow-y: auto; z-index: 101;
+        }
+
+        .surprise-btn {
+            display: none; margin-top: 20px; padding: 15px 40px;
+            background: #ff758c; color: white; border-radius: 30px;
+            border: none; cursor: pointer; font-size: 20px; font-weight: bold;
+        }
+
+        #final-image {
+            max-width: 300px;
+            max-height: 400px;
+            height: auto;
+            border: 5px solid white;
+            border-radius: 15px;
+            z-index: 150; position: relative;
+        }
+
+        .bday-caption {
+            color: #ff4d6d; font-size: 28px; font-weight: bold; margin-top: 15px;
+            z-index: 150; position: relative; font-family: 'Comic Sans MS', cursive;
+        }
+
+        .heart { position: absolute; color: var(--primary-color); animation: float 4s linear forwards; z-index: 1; }
+        @keyframes float { 0% { transform: translateY(100vh); opacity: 1; } 100% { transform: translateY(-10vh); opacity: 0; } }
+    </style>
+</head>
+<body>
+
+    <button class="top-back-btn" id="globalBackBtn" onclick="location.reload()">رجوع</button>
+
+    <audio id="bgMusic" loop><source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-17.mp3" type="audio/mpeg"></audio>
+    <audio id="fireworkSound"><source src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3" type="audio/mpeg"></audio>
+
+    <div id="fireworks-container"></div>
+
+    <div id="main-screen">
+        <h1 style="color: var(--primary-color);">Happy Birthday Nada! 🎂</h1>
+        <div class="btn-container">
+            <button class="pulse-btn" onclick="checkPass('jody')">From Jody to Nada</button>
+            <button class="pulse-btn" onclick="checkPass('mariam')">From Mariam to Nada</button>
+            <button class="pulse-btn" onclick="checkPass('mazen')">From Mazen to Nada</button>
+            <button class="pulse-btn" onclick="checkPass('kenzy')">From Kenzy to Nada</button>
+            <button class="pulse-btn" onclick="checkPass('farah')">From Farah to Nada</button>
+            <button class="pulse-btn" onclick="checkPass('mai')">From Mai to Nada</button>
+            <button class="pulse-btn" onclick="checkPass('yostina')">From Yostina to Nada</button>
+        </div>
+    </div>
+
+    <div id="message-screen">
+        <div id="text-box"></div>
+        <button id="surprise-btn" class="surprise-btn" onclick="goToPhoto()">دوسي للمفاجأه ✨</button>
+    </div>
+
+    <div id="photo-screen">
+        <img id="final-image" src="" alt="Surprise">
+        <div class="bday-caption">Happy Birthday Nadosha 😍</div>
+    </div>
+
+    <script src="https://unpkg.com/fireworks-js@2.x/dist/index.umd.js"></script>
+    <script>
+        const data = {
+            jody: { 
+                pass: "29122024", 
+                img: "jody.jpeg", 
+                text: "ندودييي🥺\nعيد ميلاد اختي بجدد مش صحبتي والله\nكل سنة وانتي طيبة ينور عينيي كل سنه وانتي احن احن قلب لنا قابلته في حياتي بجددد❤️\nمفيش كلام يوصف بجد حبي ليكي ولا يوصف الانتي بتعملي معايا انتي دايما جمبيي الوحيده البتحسي بيا وبزعليي ومش بتسبينييي غير وانا كويسه بجد متعرفيش البتعملي معايا ده بيبقي عندي اي أنا يمكن مش بعبر عند ده او ومش ببينه ليكي بس بجد انتي دايما البتحسي بيا وبزعلي ووجودك جمبي هو البيخليني اكون كويسه واعدي حجات كتييير\nشكرا بجد علي كل مره اتكلمتي فيها معايا عشان اكون كويسه ومنزعليش مني علي الحجات المتخلفه البعملها معايا 😂❤️بحبككك اوي اووي بجد\nويارب دايما اشوف ضحكتك علي وشك ونحقق كل البنتمناه سواا❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️"
+            },
+            mariam: { 
+                pass: "1582024", 
+                img: "mariam.jpeg", 
+                text: "كل سنه وانتي طيبه يا ندوشه وعقبال مليون سنه يا حبيبي ومع بعض علطول ومع اللي بتحبيهم يقلبي ♥️\nانتي عارفه اني مش بعرف اتكلم ولا أبين لحد اني بحبه بس بجد انتي مش عارفه انتي عندي ايه ولا بحبك ازاي عمرك م سيبتيني ف وقت مدايقه فيه وعلطول معايا ف الزعل قبل الفرح واول حد بجيله لما يبقي عندي مشكله عشان عارفه أن معاكي بس هعرف اعديها حتي لو متحلتش كفايه وقفتك معايا دي تخليني اعدي اي حاجه ولا مره سيبتيني مدايقه ف يوم سواء منك او منغيرك وعلطول بتفكري ف اللي قدامك قبل م تفكري ف نفسك\nمهما ناس دخلت وخرجت من حياتي هتفضلي انتي موجوده علطول ومهما بعدنا هتفضلي عندي زي م انتي ربنا يخليكي لينا يحبيبي وتفضل ضحكتك بينا علطول بحبك يا ندوششه♥️♥️"
+            },
+            mazen: { 
+                pass: "0987", 
+                img: null, 
+                text: "كل سنة وانتي طيبة يا ندوش 🎉🤍\nوعقبال سنين كتير وانتي دايمًا بخير وضحكتك منورة الدنيا\nربنا يحققلك كل اللي في بالك ويفرح قلبك ويعوضك عن أي حاجة زعلتك قبل كده\nويكتبلك الخير في كل خطوة وتكون أيامك الجاية أحلى وأسهل وأقرب للي بتحلميله\nربنا يحفظك ويخليكي دايمًا ناجحة ومطمّنة ومبسوطة\nعيد ميلاد سعيد يا جميلة 🎂✨\n\n\n\n\n\n\n\n\n\nالرسالة دي للى ندى هتديهم الباسورد بتاعي.. الفضول بتاعكو ده هيودي ف داهية خفو صرم شوية بقا😂😂"
+            },
+            kenzy: { 
+                pass: "1111", 
+                img: null, 
+                text: "كل سنه وانتي طيبه يا ندوشه و عقبال مليون سنه و تكوني مبسوطه و محققه كل احلامك وان شاء الله عيد ميلادك الجاي تكوني في الكليه اللي عيزاها متعاملناش كتير بس انتي عسوله موتتت❤️"
+            },
+            farah: { 
+                pass: "0308", 
+                img: "farah.jpeg", 
+                text: "كل سنه وانتي طيبه يندوشتي وعقبال مليون سنه وانتي معايا وتحققي كل اللي بتتمنيه وتجيبي المجموع اللي بتتمنيه وتبقي اجمل دكتوره يحبيبي 🥹 حقيقي مهما اقول عنك مش هيكفي بجد اقرب اقرب الناس ليا حرفيا مفيش حاجه عني متعرفيهاش اول ما بيحصل اي حاجه لازم اجي احكيلك علطول بجد بحبك اوي وبحب حنيتك نصيحتك ليا وحتي لو بزعلك غصب عني ساعات بجد مش بيبقي قصدي مليش غير ندوشتي اصلا 🥹 اجمل واحده تكبر وتبقي 18 سنة و حقيقي وحشتيني اوي ونفسي اشوفك اوي بقا واحضنك جامد بجد 🥹❤️❤️❤️ حقيقي بحب افضفضلك اوي واقعد احكيلك كتير وتسمعيني اكتر حد برتاح معاه ف الكلام بجد وحتي لو في حاجه مش ببقي خايفه تفهميني غلط بجد بحبك اوي وربنا يخليكي ليا و احلي 6 سنين معاكي يندوشتي وفورايفر يحبيبي 🥹❤️❤️❤️❤️❤️❤️❤️❤️"
+            },
+            mai: {
+                pass: "ندوشتي",
+                img: null,
+                text: "ندوش حبيبتى نعرف بعض بقالنا فتره قريبه بس بجد انا حبيتك اوى اوى بقيتى اختى وصحبتى بجد وبشكر ربنا انى اتعرفت عليكى من اطيب الناس الى شوفتها بجد بخاف ازعلك با اى حاجه من كتر ما بحسك زى البسكوته بجد بحب جدا اتكلم معاكى ومش بحب اشوفك زعلانه خالص بجد بحب دايما كلامنا وهزرنا ولما تقعدى تحكيلنا حاجه بجد بحب دايما اسمعك كل سنه وانتى طيبه ياروح قلبى وعقبال مليون سنه يارب وانتي دايما بخير ومحققه كل الى نفسك فى واشوفك يارب احسن دكتوره فى الدنيا كلها ياندوش ودايما مبسوطه ومشوفكيش زعلانه ابدا يا عيونى"
+            },
+            yostina: {
+                pass: "08011",
+                img: "yostina.jpeg",
+                text: "كل سنه وانتي طيبه ي ندوووش \n يمكن مش بنتكلم كتير بس انا بحبك جدا بجد انتي اكتر حد جدع شوفته صحبه جدعه و طيبه انتي حد حلوجدا و لزيز و تستهلي كل حاجه حلوه يارب ديما تكوني مبسوطه ❤🫂"
+            }
+        };
+
+        setInterval(() => {
+            const heart = document.createElement('div');
+            heart.classList.add('heart'); heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 4000);
+        }, 400);
+
+        let currentPerson = "";
+
+        function checkPass(person) {
+            document.getElementById('bgMusic').play();
+            let password = prompt("ادخلي الباسورد الخاص برسالة " + person);
+            if (password === data[person].pass) {
+                currentPerson = person;
+                document.getElementById('main-screen').style.display = 'none';
+                document.getElementById('message-screen').style.display = 'flex';
+                document.getElementById('globalBackBtn').style.display = 'block';
+                typeWriter(data[person].text);
+            } else { alert("الباسورد غلط!"); }
+        }
+
+        function typeWriter(text) {
+            let i = 0; const box = document.getElementById('text-box');
+            box.innerHTML = "";
+            function typing() {
+                if (i < text.length) { 
+                    box.innerHTML += text.charAt(i); 
+                    i++; 
+                    setTimeout(typing, 40); 
+                    // سكرول تلقائي للأسفل لمتابعة الكتابة
+                    box.scrollTop = box.scrollHeight;
+                }
+                else if (data[currentPerson].img) document.getElementById('surprise-btn').style.display = 'block';
+            }
+            typing();
+        }
+
+        function goToPhoto() {
+            document.getElementById('message-screen').style.display = 'none';
+            document.getElementById('photo-screen').style.display = 'flex';
+            document.getElementById('final-image').src = data[currentPerson].img;
+            
+            const container = document.getElementById('fireworks-container');
+            const fireworks = new Fireworks.Fireworks(container, {
+                autoresize: true, opacity: 0.8, acceleration: 1.05, friction: 0.97,
+                gravity: 1.5, particles: 60, traceLength: 3, explosion: 6,
+                intensity: 40, rocketsPoint: { min: 50, max: 50 }
+            });
+            fireworks.start();
+            
+            const sound = document.getElementById('fireworkSound');
+            let interval = setInterval(() => {
+                if(document.getElementById('photo-screen').style.display === 'flex'){
+                    sound.currentTime = 0; sound.play();
+                } else clearInterval(interval);
+            }, 1200);
+        }
+    </script>
+</body>
+</html>
